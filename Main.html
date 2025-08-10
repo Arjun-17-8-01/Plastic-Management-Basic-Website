@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastic Management System</title>
+    <style>
+        /* General Styles */
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100%;
+            color: #333;
+        }
+
+        /* Content Section */
+        .content {
+            display: flex;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Sidebar (Menu) Styles */
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 250px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .menu-item {
+            background: linear-gradient(145deg, #A3E0F3, #D5FFFF);
+            border-radius: 12px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1), -4px -4px 10px rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            color: #003366;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #D5FFFF, #A3E0F3);
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.2), -6px -6px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content Section */
+        .main-content {
+            margin-left: 280px; /* To create space for the menu */
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9); /* Light background for content */
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        /* Title Style */
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #003366;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .menu-container {
+                max-width: 200px;
+                transform: translateY(0);
+                left: 0;
+                top: 0;
+            }
+
+            .menu-item {
+                font-size: 16px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="content">
+        <!-- Sidebar with Menu Items -->
+        <div class="menu-container">
+            <a href="login.html" target="contentFrame" class="menu-item">Login</a>
+            <a href="registration.html" target="contentFrame" class="menu-item">Register</a>
+            <a href="plastictypes.html" target="contentFrame" class="menu-item">Plastic Types</a>
+            <a href="Feedback and support venum.html" target="contentFrame" class="menu-item">Feedback & Support</a>
+            <a href="Dashboard analytics.html" target="contentFrame" class="menu-item">Dashboard Analytics</a>
+            <a href="Collection and recycling data.html" target="contentFrame" class="menu-item">Collection & Recycling Data</a>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="title">Plastic Management System</div>
+
+            <!-- Placeholder for Dynamic Content -->
+            <iframe name="contentFrame" style="width: 100%; height: 600px; border:none;" src="about.html"></iframe>
+        </div>
+    </div>
+
+</body>
+
+</html>

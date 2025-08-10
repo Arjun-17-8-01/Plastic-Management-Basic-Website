@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <style>
+        /* General Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #D5FFFF;
+            display: flex;
+            justify-content: flex-start; /* Align to the left */
+            align-items: center;
+            height: 100vh;
+            box-sizing: border-box;
+            text-align: left; /* Align text to the left */
+        }
+
+        /* Container for Menu Items */
+        .menu-container {
+            display: flex;
+            flex-direction: column; /* Stack menu items vertically */
+            gap: 20px;
+            padding: 20px;
+            max-width: 250px; /* Set a fixed width for the menu */
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent dark background */
+            border-radius: 12px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+            position: fixed; /* Fix the menu to the left side of the screen */
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%); /* Center the menu vertically */
+        }
+
+        /* Individual Menu Item */
+        .menu-item {
+            background: linear-gradient(145deg, #A3E0F3, #D5FFFF);
+            border-radius: 12px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1), -4px -4px 10px rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            color: #003366;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        /* Hover effect for menu items */
+        .menu-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #D5FFFF, #A3E0F3);
+            box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.2), -6px -6px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Styling for links */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Adjustments for small screens (Mobile First) */
+        @media (max-width: 600px) {
+            body {
+                font-size: 14px;
+            }
+
+            .menu-container {
+                max-width: 200px; /* Adjust the width for smaller screens */
+                top: 10%; /* Adjust vertical position */
+                transform: translateY(0); /* Reset vertical centering on smaller screens */
+            }
+
+            .menu-item {
+                font-size: 16px; /* Slightly smaller text on mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-container">
+        <a href="login.html" target="contentFrame" class="menu-item">Login</a>
+        <a href="registration.html" target="contentFrame" class="menu-item">Register</a>
+        <a href="plastictypes.html" target="contentFrame" class="menu-item">Plastic Types</a>
+        <a href="Feedback and support venum.html" target="contentFrame" class="menu-item">Feedback & Support</a>
+        <a href="Dashboard analytics.html" target="contentFrame" class="menu-item">Dashboard Analytics</a>
+        <a href="Collection and recycling data.html" target="contentFrame" class="menu-item">Collection & Recycling Data</a>
+    </div>
+</body>
+
+</html>

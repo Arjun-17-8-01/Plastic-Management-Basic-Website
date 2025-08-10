@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection and Recycling Data</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4CAF50;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 36px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #4CAF50;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 30px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        form input,
+        form select {
+            padding: 12px;
+            margin: 12px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        form input:focus,
+        form select:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        form button {
+            padding: 12px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .chart {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-list {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-list div {
+            padding: 12px;
+            background-color: #f9f9f9;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-list div p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Collection and Recycling Data Management</h1>
+    </header>
+
+    <div class="container">
+        <h2>Data Entry Form</h2>
+        <form id="dataForm">
+            <label for="item">Item Type:</label>
+            <select id="item" name="item" required>
+                <option value="Plastic">Plastic</option>
+                <option value="Paper">Paper</option>
+                <option value="Glass">Glass</option>
+                <option value="Metal">Metal</option>
+            </select>
+
+            <label for="quantity">Quantity (kg):</label>
+            <input type="number" id="quantity" name="quantity" min="0" step="0.01" required>
+
+            <label for="date">Date of Collection:</label>
+            <input type="date" id="date" name="date" required>
+
+            <button type="submit">Submit Data</button>
+        </form>
+
+        <h2>Recycling Data Chart</h2>
+        <div class="chart">
+            <canvas id="recyclingChart" width="400" height="200"></canvas>
+        </div>
+
+        <h2>Recycling Data List</h2>
+        <div class="data-list" id="dataList">
+            <!-- Dynamic data will be populated here -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Recycling Management System. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Example data for the chart
+        const data = {
+            labels: ['Plastic', 'Paper', 'Glass', 'Metal'],
+            datasets: [{
+                label: 'Recycled Quantity (kg)',
+                data: [30, 50, 40, 20],
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(255, 159, 64, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 206, 86, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 206, 86, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Handling form submission
+        const form = document.getElementById('dataForm');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const item = form.item.value;
+            const quantity = form.quantity.value;
+            const date = form.date.value;
+
+            // Create a list item for the data entry
+            const dataList = document.getElementById('dataList');
+            const newData = document.createElement('div');
+            newData.innerHTML = `<p><strong>Item:</strong> ${item}, <strong>Quantity:</strong> ${quantity}kg, <strong>Date:</strong> ${date}</p>`;
+            dataList.appendChild(newData);
+
+            // Optionally update the chart here (you could push the new data into the chart dataset)
+        });
+
+        // Chart.js chart
+        const ctx = document.getElementById('recyclingChart').getContext('2d');
+        const recyclingChart = new Chart(ctx, {
+            type: 'bar',
+            data: data,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+
+</html>

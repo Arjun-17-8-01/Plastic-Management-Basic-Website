@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastics Management System</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .header-container h1 {
+            font-size: 32px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #f0a500;
+        }
+
+        /* Layout for Sidebar and Content */
+        .main-layout {
+            display: flex;
+            margin: 20px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 20%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .sidebar h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            display: block;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #f0a500;
+            color: #fff;
+        }
+
+        /* Content Area Styling */
+        .content {
+            flex: 1;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            font-size: 18px;
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <h1>Plastics Management System</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" id="homeLink">Home</a></li>
+                    <li><a href="#" id="profileLink">Profile</a></li>
+                    <li><a href="#" id="settingsLink">Settings</a></li>
+                    <li><a href="#" id="helpLink">Help</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="main-layout">
+        <!-- Sidebar Menu -->
+        <aside class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="#" id="dashboardLink">Dashboard</a></li>
+                <li><a href="#" id="plasticInfoLink">Plastic Info</a></li>
+                <li><a href="#" id="securityLink">Security Settings</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Section -->
+        <section class="content" id="mainContent">
+            <h2>Welcome to Plastics Management System</h2>
+            <p>Try to dispose your plastics effectively and efficiently</p>
+        </section>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2024 Plastics Management System. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Dynamic Content -->
+    <script>
+        document.getElementById('homeLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Welcome to Plastics Management System</h2>
+                <p>Decompose your plastics securely and efficiently.</p>
+            `;
+        });
+
+        document.getElementById('profileLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Your Profile</h2>
+                <p>View and update your profile information.</p>
+            `;
+        });
+
+        document.getElementById('settingsLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Settings</h2>
+                <p>Update your personal preferences and security settings.</p>
+            `;
+        });
+
+        document.getElementById('helpLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Help Center</h2>
+                <p>Find answers to common questions or contact support.</p>
+            `;
+        });
+
+        document.getElementById('dashboardLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Dashboard</h2>
+                <p>Get an overview of your activities and recent updates.</p>
+            `;
+        });
+
+        document.getElementById('plasticInfoLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Plastic Information</h2>
+                <p>View and Understand the Plastic data.</p>
+            `;
+        });
+
+        document.getElementById('securityLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Security Settings</h2>
+                <p>Update your password and other security settings.</p>
+            `;
+        });
+
+        document.getElementById('logoutLink').addEventListener('click', function () {
+            document.getElementById('mainContent').innerHTML = `
+                <h2>Logout</h2>
+                <p>You have been successfully logged out.</p>
+            `;
+        });
+    </script>
+
+</body>
+</html>

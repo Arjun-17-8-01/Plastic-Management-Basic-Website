@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback and Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Feedback and Support</h1>
+        <p>Your insights help us improve our collection and recycling initiatives.</p>
+    </header>
+
+    <main>
+        <section id="feedback-form">
+            <h2>Share Your Feedback</h2>
+            <form id="form" onsubmit="submitFeedback(event)">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" required></textarea>
+                
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </section>
+
+        <section id="responses">
+            <h2>Responses</h2>
+            <ul id="response-list"></ul>
+        </section>
+
+        <section id="data-dashboard">
+            <h2>Collection and Recycling Data Dashboard</h2>
+            <nav>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#charts">Charts</a></li>
+                    <li><a href="#data-table">Data Table</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                </ul>
+            </nav>
+            <section id="overview">
+                <h2>Overview</h2>
+                <p>Welcome to the Collection and Recycling Data Dashboard. Here you can find insights into the recycling efforts and collection data.</p>
+            </section>
+            <section id="charts">
+                <h2>Analytics Charts</h2>
+                <div class="chart-container">
+                    <canvas id="recyclingChart"></canvas>
+                </div>
+            </section>
+            <section id="data-table">
+                <h2>Data Table</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Material Type</th>
+                            <th>Weight Collected (kg)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2024-01-01</td>
+                            <td>Plastic</td>
+                            <td>150</td>
+                            <td>Collected</td>
+                        </tr>
+                        <tr>
+                            <td>2024-01-02</td>
+                            <td>Paper</td>
+                            <td>200</td>
+                            <td>Collected</td>
+                        </tr>
+                        <!-- Add more rows as necessary -->
+                    </tbody>
+                </table>
+            </section>
+            <section id="reports">
+                <h2>Reports</h2>
+                <button onclick="generateReport()">Generate Report</button>
+            </section>
+            <footer>
+                <p>&copy; 2024 Collection and Recycling Data Dashboard</p>
+            </footer>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Function to submit feedback
+        function submitFeedback(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            const responseList = document.getElementById('response-list');
+            const li = document.createElement('li');
+            li.textContent = `${name} (${email}): ${message}`;
+            responseList.appendChild(li);
+            
+            // Clear the form
+            document.getElementById('form').reset();
+        }
+
+        // Chart.js configuration for the recycling chart
+        const ctx = document.getElementById('recyclingChart').getContext('2d');
+        const recyclingChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Plastic', 'Paper', 'Glass', 'Metal', 'Other'],
+                datasets: [{
+                    label: 'Weight Collected (kg)',
+                    data: [150, 200, 100, 50, 30], // Example data
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(153, 102, 255, 0.2)',
+                        'rgba(255, 159, 64, 0.2)',
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
